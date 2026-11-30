@@ -22,7 +22,7 @@ cp "$SWEEP"/report/*.png "$SWEEP"/report/*.md "$SWEEP"/report/*.json "$DEST/repo
 # GIFs up to 8 MB each (GitHub warns above 50 MB per file; keep the repository light).
 find "$SWEEP/report/gifs" -name '*.gif' -size -8M -exec cp {} "$DEST/report/animations/" \; 2>/dev/null
 cp "$SWEEP"/teacher_suite_val50000.json "$DEST/run_files/" 2>/dev/null
-for d in "$SWEEP"/D*-imitation "$SWEEP"/D*-ppo-seed*; do
+for d in "$SWEEP"/*-imitation "$SWEEP"/*-ppo-seed*; do
     [ -d "$d" ] || continue
     n=$(basename "$d"); mkdir -p "$DEST/run_files/$n"
     cp "$d"/manifest.json "$d"/suite_val50000.json "$DEST/run_files/$n/" 2>/dev/null
