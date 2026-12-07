@@ -247,6 +247,14 @@ class PrecisionStrikerEnv(AirHockeyFlatTableEnv):
             raise ValueError("puck_velocity must be a finite 2D vector with speed <= 2 m/s")
         self._spawn_puck, self._spawn_velocity = tuple(puck), tuple(velocity)
         self._spawn_paddle = (0.67, float(self.rng.uniform(-0.08, 0.08)))
+        if "paddle_position" in opts:
+            paddle = np.asarray(opts["paddle_position"], dtype=float)
+            if (paddle.shape != (2,) or not np.isfinite(paddle).all()
+                    or not (self.paddle_radius <= paddle[0] <= 0.88 and abs(paddle[1]) <= 0.35)):
+                raise ValueError("Paddle must be inside its robot-half workspace")
+            if np.linalg.norm(paddle - puck) <= self.paddle_radius + self.puck_radius:
+                raise ValueError("Paddle and puck must not overlap")
+            self._spawn_paddle = tuple(paddle)
         blocks = opts.get("blocks")
         if blocks is None:
             count = (int(self.rng.randint(self.obstacle_count, self.obstacles_max + 1))

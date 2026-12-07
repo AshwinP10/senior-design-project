@@ -1,5 +1,20 @@
 # Air Hockey Reinforcement Learning Environment
 
+## Interactive audience demo
+
+See [setup instructions, controls, and troubleshooting](docs/INTERACTIVE_DEMO.md) for a fresh installation.
+
+Run `demo_interactive.bat` on Windows, or `python -m scripts.demo_interactive`.
+This loads the November imitation-plus-PPO policy and starts in a paused setup screen.
+Choose **Puck**, **Paddle**, **Blocks**, or **Direction**, then click on the table.
+Green outlines show valid placement regions. Drag existing blocks to move them,
+or right-click a block to remove it. **Slower/Faster** adjusts incoming puck speed.
+Press **Play / Pause** (Space) to run your setup. **Edit setup** (E) restores its
+starting positions, **Replay** (R) reruns exactly that setup, and **Random setup** (N)
+generates a new editable shot. No successful shots are preselected. The tally describes
+the audience's chosen shots, not a standardized benchmark. Up to three obstacles are supported.
+Pass `--rl-run PATH` to use another compatible PPO checkpoint and normalizer.
+
 For the corrected obstacle-contact rules, per-obstacle-count baselines, and training with a
 preference for open direct shots, see [clean scoring](docs/CLEAN_SCORING.md).
 
